@@ -25,4 +25,6 @@ Class MyClass() { }
 fun myFun(): Unit {
  val a = 0
 }
+
+
 val onClick: () -> Unit = { }
