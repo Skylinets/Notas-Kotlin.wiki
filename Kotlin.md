@@ -16,6 +16,7 @@ Unit :
 -Significa ausencia de un resultado
 
 ♦ No un error
+
 ♦ No un resultado tangible
 
 fun myFun(): Unit {
