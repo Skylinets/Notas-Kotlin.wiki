@@ -1,5 +1,5 @@
 
-Aunque la Modularidad es un tema amplio en donde podemos hablar de muchos principios de diseño de software, esta vez nos concentraremos en cómo podemos hacer nuestro código más limpio solo con Funciones ✨.
+Aunque la Modularidad es un tema amplio en donde podemos hablar de muchos principios de diseño de software, esta vez nos concentraremos en cómo podemos hacer nuestro código más limpio solo con Funciones.
 
 
 
