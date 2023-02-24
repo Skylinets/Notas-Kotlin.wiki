@@ -10,3 +10,15 @@ Any : Clase padre de todas las clases en Kotlin
 Class MyClass : Any() { }
 
 Class MyClass() { }
+
+Unit : 
+-Representa un tipo dato "neutro"
+-Significa ausencia de un resultado
+
+♦ No un error
+♦ No un resultado tangible
+
+fun myFun(): Unit {
+ val a = 0
+}
+val onClick: () -> Unit = { }
