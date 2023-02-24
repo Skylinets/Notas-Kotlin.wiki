@@ -1,1 +1,0 @@
-[Curso Udemy](https://www.udemy.com/course/curso-esencial-kotlin/)
