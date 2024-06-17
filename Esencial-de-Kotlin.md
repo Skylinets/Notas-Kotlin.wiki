@@ -1,40 +1,32 @@
-val =  Variable de solo lectura.
+## Variables en Kotlin
 
-var = Variable de lectura y escritura.
+- **val**: Variable de solo lectura.
+- **var**: Variable de lectura y escritura.
 
 
-### Tipos de datos
-# Any : 
+## Tipos de Datos
 
-• Clase padre de todas las clases en Kotlin
+### Any
+- Clase padre de todas las clases en Kotlin.
+- Ejemplo de uso:
+  ```kotlin
+  class MyClass : Any() {
+  }
 
-• Class MyClass : Any() {
+## Unit
 
- }
+`Unit` representa un tipo de dato "neutro" en Kotlin, lo que significa ausencia de un resultado tangible. No indica un error ni proporciona un resultado concreto.
 
-• Class MyClass() { 
+### Ejemplo de uso:
 
-}
-
-# Unit : 
-
--Representa un tipo dato "neutro"
--Significa ausencia de un resultado
-
-♦ No un error
-
-♦ No un resultado tangible
-
+```kotlin
 fun myFun(): Unit {
-
- val a = 0
-
+    val a = 0
+}
+val onClick: () -> Unit = {
+// Acción a realizar al hacer clic
 }
 
-
-val onClick: () -> Unit = {
-
- }
 
 
 ### Modularidad con Funciones
