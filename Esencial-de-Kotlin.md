@@ -17,7 +17,7 @@
 
 `Unit` representa un tipo de dato "neutro" en Kotlin, lo que significa ausencia de un resultado tangible. No indica un error ni proporciona un resultado concreto.
 
-### Ejemplo de uso:
+- Ejemplo de uso:
 
 ```kotlin
 fun myFun(): Unit {
@@ -26,8 +26,7 @@ fun myFun(): Unit {
 val onClick: () -> Unit = {
 // Acción a realizar al hacer clic
 }
-
-
+```
 
 ### Modularidad con Funciones
 
@@ -56,9 +55,18 @@ La clave para que esto se dé así es que tus funciones siempre tengan una respo
 Aunque en el curso hemos estado aplicando y ejercitando el principio de modularidad, veamos un ejemplo más cómo luce un código sin modularidad y uno con
 el siguiente código es legible pero muestra dos niveles de anidación por abstracción, queremos corregir esto usando Modularidad.
 
-
-<div class="ud-component--base-components--code-block"><div><pre class="prettyprint linenums prettyprinted" role="presentation" style=""><ol class="linenums"><li class="L0"><span class="kwd">if</span><span class="pln"> </span><span class="pun">(</span><span class="pln">isLoggedIn</span><span class="pun">)</span><span class="pln"> </span><span class="pun">{</span></li><li class="L1"><span class="pln">    println</span><span class="pun">(</span><span class="str">"Usuario está logueado"</span><span class="pun">)</span></li><li class="L2"><span class="pln">    </span><span class="kwd">if</span><span class="pln"> </span><span class="pun">(</span><span class="pln">hasAddress</span><span class="pun">)</span><span class="pln"> </span><span class="pun">{</span></li><li class="L3"><span class="pln">        println</span><span class="pun">(</span><span class="str">"Mostrar lista de direcciones"</span><span class="pun">)</span></li><li class="L4"><span class="pln">    </span><span class="pun">}</span><span class="pln"> </span><span class="kwd">else</span><span class="pln"> </span><span class="pun">{</span></li><li class="L5"><span class="pln">        println</span><span class="pun">(</span><span class="str">"El usuario no tiene direcciones"</span><span class="pun">)</span></li><li class="L6"><span class="pln">    </span><span class="pun">}</span></li><li class="L7"><span class="pun">}</span><span class="pln"> </span><span class="kwd">else</span><span class="pln"> </span><span class="pun">{</span></li><li class="L8"><span class="pln">    println</span><span class="pun">(</span><span class="str">"Usuario no logueado"</span><span class="pun">)</span></li><li class="L9"><span class="pun">}</span></li></ol></pre></div></div>
-
+```kotlin
+if (isLoggedIn) {
+    println("Usuario está logueado")
+    if (hasAddress) {
+        println("Mostrar lista de direcciones")
+    } else {
+        println("El usuario no tiene direcciones")
+    }
+} else {
+    println("Usuario no logueado")
+}
+```
 Simplemente creando otra función que se lleve la responsabilidad de verificar si el usuario tiene una dirección, ya estamos aplicando dos cosas.
 
 A. Desahogando nuestra función de dos responsabilidades: 1. Comparar si el usuario está logueado y 2. Verificar si tiene una dirección
@@ -69,8 +77,14 @@ B. Modularizando
 
 ## El código sería más entendible de esta forma:
 
-<div class="ud-component--base-components--code-block"><div><pre class="prettyprint linenums prettyprinted" role="presentation" style=""><ol class="linenums"><li class="L0"><span class="kwd">if</span><span class="pln"> </span><span class="pun">(</span><span class="pln">isLoggedIn</span><span class="pun">)</span><span class="pln"> </span><span class="pun">{</span></li><li class="L1"><span class="pln">    println</span><span class="pun">(</span><span class="str">"Usuario está logueado"</span><span class="pun">)</span><span class="pln"> </span></li><li class="L2"><span class="pln">    verifyIfHasAddress</span><span class="pun">()</span></li><li class="L3"><span class="pun">}</span><span class="pln"> </span><span class="kwd">else</span><span class="pln"> </span><span class="pun">{</span></li><li class="L4"><span class="pln">    println</span><span class="pun">(</span><span class="str">"Usuario no logueado"</span><span class="pun">)</span></li><li class="L5"><span class="pun">}</span></li></ol></pre></div></div>
-
+```kotlin
+if (isLoggedIn) {
+    println("Usuario está logueado")
+    verifyIfHasAddress()
+} else {
+    println("Usuario no logueado")
+}
+```
 No olvides usar un nivel de anidación por abstracción, esto te ayudará a distinguir responsabilidades y a modularizar.
 
 
